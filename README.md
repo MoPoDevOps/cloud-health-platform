@@ -1,3 +1,25 @@
 # Cloud Foundations Service
-A small Python service for exposing a JSON health endpoint.
-Planned components are a Flask app, automated tests, an external health checker and a Docker container
+
+A lightweight Python Flask service that exposes a `/health` JSON endpoint for checking service status and readiness.
+
+## Running the service locally
+
+From the repository root, start the Flask server using the local virtual environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app app run --host 127.0.0.1 --port 5000
+```
+
+Keep that terminal window open while the server is running. To test the endpoint, open a second terminal window and send a request:
+
+```powershell
+curl.exe -i "http://127.0.0.1:5000/health"
+```
+
+Press `Ctrl+C` in the first terminal window when you want to stop the server.
+
+## Health endpoint response
+
+A `GET` request to `http://127.0.0.1:5000/health` returns `HTTP 200 OK` and a JSON object containing `status`, `message`, and `version`.
+
+By default, those values are `ok`, `Hello from Mo`, and `1.0`. You can set the `LAB_MESSAGE` environment variable before starting the server to customize the greeting message.
