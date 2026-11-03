@@ -23,3 +23,13 @@ Press `Ctrl+C` in the first terminal window when you want to stop the server.
 A `GET` request to `http://127.0.0.1:5000/health` returns `HTTP 200 OK` and a JSON object containing `status`, `message`, and `version`.
 
 By default, those values are `ok`, `Hello from Mo`, and `1.0`. You can set the `LAB_MESSAGE` environment variable before starting the server to customize the greeting message.
+
+## Automated tests
+
+Run the `pytest` suite from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The three tests use Flask's internal test client to verify the `200 OK` health response, `404 Not Found` handling for unknown routes, and `LAB_MESSAGE` environment variable overrides without needing a live listening port.
