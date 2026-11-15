@@ -33,3 +33,14 @@ Run the `pytest` suite from the repository root:
 ```
 
 The three tests use Flask's internal test client to verify the `200 OK` health response, `404 Not Found` handling for unknown routes, and `LAB_MESSAGE` environment variable overrides without needing a live listening port.
+
+## External health check
+
+With the service running, run `health_check.py` from the repository root to verify the live HTTP endpoint over the network:
+
+```powershell
+.\.venv\Scripts\python.exe health_check.py --url "http://127.0.0.1:5000/health"
+$LASTEXITCODE
+```
+
+The script applies a 3-second timeout, verifies `HTTP 200` and `status == "ok"`, prints a short diagnostic (`Healthy`, `HTTP <code>`, `Connection failed`, or `Invalid/Unhealthy response`), and exits with code `0` (healthy) or `1` (unhealthy) for CI/CD pipeline checks.
