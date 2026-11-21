@@ -1,0 +1,9 @@
+.git/
+.venv/
+scratch/
+__pycache__/
+.pytest_cache/
+.env
+*.pyc
+test_app.py
+health_check.py
