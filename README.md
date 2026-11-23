@@ -44,3 +44,32 @@ $LASTEXITCODE
 ```
 
 The script applies a 3-second timeout, verifies `HTTP 200` and `status == "ok"`, prints a short diagnostic (`Healthy`, `HTTP <code>`, `Connection failed`, or `Invalid/Unhealthy response`), and exits with code `0` (healthy) or `1` (unhealthy) for CI/CD pipeline checks.
+
+## Running with Docker
+
+Build the container image (served by `Waitress` as non-root user `appuser`, UID `10001`):
+
+```powershell
+docker build --tag cloud-health:1 .
+```
+
+Start the container mapping host port `8080` to container port `5000`:
+
+```powershell
+docker run --detach --name cloud-health --publish 127.0.0.1:8080:5000 cloud-health:1
+```
+
+Verify the live container endpoint and runtime user:
+
+```powershell
+.\.venv\Scripts\python.exe health_check.py --url "http://127.0.0.1:8080/health"
+$LASTEXITCODE
+docker exec cloud-health id
+```
+
+To pass a custom greeting, recreate the container with `--env "LAB_MESSAGE=Hello from Docker"`. Stop and remove the container when finished:
+
+```powershell
+docker stop cloud-health
+docker rm cloud-health
+```
