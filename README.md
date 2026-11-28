@@ -1,4 +1,4 @@
-# Cloud Foundations Service
+# Cloud Health Platform
 
 A lightweight Python Flask service that exposes a `/health` JSON endpoint for checking service status and readiness.
 
@@ -73,3 +73,9 @@ To pass a custom greeting, recreate the container with `--env "LAB_MESSAGE=Hello
 docker stop cloud-health
 docker rm cloud-health
 ```
+
+## Troubleshooting the health check
+
+`HTTP 404` means an HTTP server answered but the requested path was not found. Use `/health`.
+
+`Connection failed` means the checker could not reach the target. Confirm the server or container is running and the URL uses its published host port.
