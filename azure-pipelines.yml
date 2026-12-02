@@ -18,5 +18,14 @@ steps:
   - bash: python -m pip install -r requirements.txt
     displayName: Install dependencies
 
-  - bash: python -m pytest -q
+  - bash: python -m pytest -q --junitxml=test-results.xml
     displayName: Run pytest
+
+  - task: PublishTestResults@2
+    displayName: Publish pytest results
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: test-results.xml
+      failTaskOnMissingResultsFile: true
+      testRunTitle: Flask tests
