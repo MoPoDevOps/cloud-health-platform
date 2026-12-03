@@ -29,3 +29,7 @@ steps:
       testResultsFiles: test-results.xml
       failTaskOnMissingResultsFile: true
       testRunTitle: Flask tests
+
+  - bash: bash ci/agent-process-files.sh
+    displayName: Observe agent process and file permissions
+
